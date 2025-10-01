@@ -1,0 +1,37 @@
+{
+  "name": "auditory-pareidolia",
+  "version": "1.0.0",
+  "description": "Interactive auditory pareidolia experiment - hear words in ambiguous sounds",
+  "main": "index.html",
+  "scripts": {
+    "build": "npm run minify && npm run copy:html",
+    "minify": "npm run minify:css && npm run minify:js",
+    "minify:css": "npx clean-css-cli -o dist/styles.css styles.css",
+    "minify:js": "npx terser app.js -o dist/app.js -c -m",
+    "copy:html": "node -e \"require('fs').copyFileSync('index.html', 'dist/index.html')\"",
+    "deploy": "npm run build && npm run copy:html",
+    "serve": "npx http-server dist -p 8080 -c-1",
+    "dev": "npx http-server . -p 3000 -c-1",
+    "vercel-build": "npm run build"
+  },
+  "keywords": [
+    "auditory-pareidolia",
+    "psychology",
+    "experiment",
+    "audio",
+    "perception",
+    "neuroscience"
+  ],
+  "author": "Auditory Pareidolia Experiment",
+  "license": "MIT",
+  "devDependencies": {
+    "clean-css-cli": "^5.6.2",
+    "http-server": "^14.1.1",
+    "terser": "^5.19.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/auditory-pareidolia.git"
+  },
+  "homepage": "https://auditorypareidolia.com"
+}
